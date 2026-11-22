@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <ul>
+        {% for listing in listings}
+        <il>
+            <span>
+                {{ listing.title }}
+            </span>
+            <span>
+                {{ listings.locate }}
+            </span>
+            <span>
+                {{ listing.user_name }}
+            </span>
+        </il>
+    </ul>
+
+</div>
