@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth">
+    <svg class="icon auth-paw" aria-hidden="true"><use href="#paw"/></svg>
+    <h1>Вход</h1>
+
+    {% if error %}
+    <p class="alert alert-error" role="alert" id="login-error">
+        <strong>Не удалось войти.</strong>
+        {{ error }} Проверьте логин и пароль и попробуйте ещё раз.
+    </p>
+    {% endif %}
+
+    <form class="form" method="post" action="{{ url_for('login') }}">
+        <div class="field">
+            <label for="username">Логин</label>
+            <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required{% if error %} aria-describedby="login-error"{% endif %}>
+        </div>
+        <div class="field">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required{% if error %} aria-describedby="login-error"{% endif %}>
+        </div>
+        <button class="btn btn-primary" type="submit">Войти</button>
+    </form>
+
+    <p class="form-alt">Нет аккаунта? <a href="{{ url_for('register') }}">Создать аккаунт</a></p>
+</div>
+{% endblock %}

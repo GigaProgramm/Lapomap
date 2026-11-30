@@ -1,20 +1,39 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div>
-    <ul>
-        {% for listing in listings}
-        <il>
-            <span>
-                {{ listing.title }}
-            </span>
-            <span>
-                {{ listings.locate }}
-            </span>
-            <span>
-                {{ listing.user_name }}
-            </span>
-        </il>
-    </ul>
+<h1>Объявления</h1>
 
+{% if listings %}
+<ul class="list">
+    {% for listing in listings %}
+    <li class="card {{ listing.kind }}">
+        <span class="marker" aria-hidden="true">
+            <svg class="icon"><use href="#paw"/></svg>
+        </span>
+        <span class="badge">
+            {% if listing.kind == 'lost' %}Пропал{% elif listing.kind == 'found' %}Найден{% endif %}
+        </span>
+        <h2>{{ listing.title }}</h2>
+        <p class="place">
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+            <span><span class="visually-hidden">Где: </span>{{ listing.locate }}</span>
+        </p>
+        <p class="meta-author">Автор: {{ listing.user.username }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty">
+    <svg class="icon" aria-hidden="true"><use href="#paw"/></svg>
+    <h2>Пока нет объявлений</h2>
+    {% if current_user.is_authenticated %}
+    <p>Здесь будут объявления о пропавших и найденных кошках и собаках. Загляните позже.</p>
+    {% else %}
+    <p>
+        Чтобы разместить объявление, <a href="{{ url_for('login') }}">войдите</a>
+        или <a href="{{ url_for('register') }}">создайте аккаунт</a>.
+    </p>
+    {% endif %}
 </div>
+{% endif %}
+{% endblock %}
