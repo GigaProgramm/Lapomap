@@ -185,6 +185,18 @@ header :focus-visible {
     background: var(--bg);
 }
 
+/* ---------- Кнопка «Добавить объявление» ---------- */
+
+.btn-add {
+    width: 100%;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.btn-add .icon {
+    flex: none;
+}
+
 /* кнопки на тёмной шапке */
 header .btn-secondary {
     color: var(--surface);
@@ -462,6 +474,10 @@ header .btn-primary:hover {
     .auth {
         margin-top: 3rem;
         padding: 1.5rem;
+    }
+
+    .btn-add {
+        margin-top: 2rem;
     }
 }
 

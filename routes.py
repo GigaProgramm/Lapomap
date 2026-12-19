@@ -52,3 +52,9 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for("login"))
+
+
+@app.route("/add_listing", methods=["POST"])
+@login_required
+def add_listing():
+    return render_template("add_listing.html")
